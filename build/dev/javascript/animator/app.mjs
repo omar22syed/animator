@@ -714,13 +714,7 @@ function view_anim(model) {
               "canvas",
               listPrepend(
                 $attr.id("animation-canvas"),
-                listPrepend(
-                  $attr.attribute("width", "800"),
-                  listPrepend(
-                    $attr.attribute("height", "600"),
-                    $List$Empty$const,
-                  ),
-                ),
+                listPrepend($attr.class$("canvas"), $List$Empty$const),
               ),
               $List$Empty$const,
             ),
@@ -767,15 +761,15 @@ export function main() {
       "let_assert",
       FILEPATH,
       "app",
-      409,
+      408,
       "main",
       "Pattern match failed, no pattern matched the value.",
       {
         value: $,
-        start: 11732,
-        end: 11781,
-        pattern_start: 11743,
-        pattern_end: 11748
+        start: 11681,
+        end: 11730,
+        pattern_start: 11692,
+        pattern_end: 11697
       }
     )
   }

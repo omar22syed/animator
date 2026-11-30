@@ -298,8 +298,7 @@ fn view_anim(model: Model) -> Element(Msg) {
       "canvas",
       [
         attr.id("animation-canvas"),
-        attr.attribute("width", "800"),
-        attr.attribute("height", "600"),
+        attr.class("canvas"),
       ],
       [],
     ),
