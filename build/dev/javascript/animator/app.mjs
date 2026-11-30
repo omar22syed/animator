@@ -141,7 +141,7 @@ const default_code = "fn draw(shape_slider: Int) -> List(Path) {\n  [Path(Line(P
  * Your app's public address, once you've deployed it in Problem 13, such as
  * "https://your-username.github.io/animator/".
  */
-export const public_url = "";
+export const public_url = "https://omar22syed.github.io/animator/";
 
 /**
  * Set to True if you would like your app's URL included in the course gallery.
@@ -772,10 +772,10 @@ export function main() {
       "Pattern match failed, no pattern matched the value.",
       {
         value: $,
-        start: 11694,
-        end: 11743,
-        pattern_start: 11705,
-        pattern_end: 11710
+        start: 11732,
+        end: 11781,
+        pattern_start: 11743,
+        pattern_end: 11748
       }
     )
   }
