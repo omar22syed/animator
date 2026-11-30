@@ -1,0 +1,19 @@
+Extension: Color, Curves, Circles, and Transforms
+
+This extension adds color, two new kinds of shapes, and geometric transforms to the draw language, so that a single short recursive draw function can produce colorful, symmetric, animated designs such as flowers, spirals, and kaleidoscopes.
+
+1. Color. A new record type Color(r, g, b) with each channel from 0 to 255, plus a built-in hsl(hue, saturation, lightness) that returns a Color from a hue in degrees (any integer, wrapped into 0-359) and saturation and lightness as percentages (0-100). hsl makes rainbows easy: hsl(i * 30, 80, 55) steps around the color wheel as i grows. Instead of the app choosing one blue for everything, the user picks a color for every colored shape.
+
+2. New shapes. Each is a new variant of Shape (Point, Line, and Path are unchanged), constructed in draw code and wrapped in a Path like a Line, so it animates between its start and end times:
+   - ColorLine(start, end, color): a straight line in a chosen color.
+   - Curve(start, control, end, color): a quadratic Bezier curve from start to end that bends toward the control point. It is revealed progressively along the curve as it animates.
+   - Circle(center, radius, color): a circle outline that is swept out like a clock hand as it animates, from 0 to 360 degrees.
+   A plain Line still draws in the default blue.
+
+3. Transforms. Three built-ins that take a list of Paths and return a new list of Paths, transforming every point of every shape (and the radius of a circle, when scaling) while keeping each path's timing and thickness:
+   - translate(paths, dx, dy) shifts the drawing.
+   - rotate(paths, degrees, center) rotates it about a Point.
+   - scale(paths, percent, center) scales it about a Point, so scale(p, 50, Point(0, 0)) halves it.
+   Because transforms return ordinary lists of Paths, they compose with recursion and list.flatten. For example, a draw function can make one petal out of Curves and then rotate copies of it around the origin with increasing hues and staggered start times to bloom a flower, or repeatedly rotate and shrink a shape to make a spiral.
+
+Coordinates stay whole numbers: rotate computes with sine and cosine and rounds each point to the nearest integer. Bad arguments (such as rotating something that is not a list of Paths) produce a type error message rather than crashing the app.
